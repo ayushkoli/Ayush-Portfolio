@@ -1,6 +1,6 @@
 import Section from "@/components/section"
 import * as React from "react"
-import { motion, useScroll, useSpring, useTransform } from "motion/react"
+import { animate, motion, useInView, useMotionValue, useTransform } from "motion/react"
 import type { MotionValue } from "motion/react"
 
 const items = [
@@ -58,7 +58,7 @@ function TimelineDot({
     <motion.span
       ref={dotRef}
       aria-hidden="true"
-      className="absolute -left-7 top-5 size-3.5 rounded-full border-2 ring-2 ring-background"
+      className="absolute -left-7 top-5 size-3.5 rounded-full border-2 ring-2 ring-background transition-colors duration-300 ease-out"
       style={{ backgroundColor: fillColor, borderColor: fillColor }}
     />
   )
@@ -66,16 +66,23 @@ function TimelineDot({
 
 export default function Experience() {
   const timelineRef = React.useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 92%", "end 24%"],
+  const fillProgress = useMotionValue(0)
+  const timelineInView = useInView(timelineRef, {
+    once: true,
+    amount: 0.08,
+    margin: "0px 0px -8% 0px",
   })
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 15,
-    mass: 0.45,
-    restDelta: 0.001,
-  })
+
+  React.useEffect(() => {
+    if (!timelineInView) return
+
+    const controls = animate(fillProgress, 1, {
+      duration: 1.5,
+      ease: [0.22, 1, 0.36, 1],
+    })
+
+    return () => controls.stop()
+  }, [timelineInView, fillProgress])
 
   return (
     <Section id="experience">
@@ -87,13 +94,13 @@ export default function Experience() {
           className="pointer-events-none absolute inset-y-0 left-[6px] z-0 m-0 w-px list-none bg-border/70 p-0"
         >
           <motion.div
-            className="absolute inset-x-0 top-0 h-full origin-top bg-primary"
-            style={{ scaleY: smoothProgress }}
+            className="absolute inset-x-0 top-0 h-full origin-top bg-primary will-change-transform"
+            style={{ scaleY: fillProgress }}
           />
         </li>
         {items.map((item, idx) => (
           <li key={idx} className="group relative">
-            <TimelineDot progress={smoothProgress} timelineRef={timelineRef} />
+            <TimelineDot progress={fillProgress} timelineRef={timelineRef} />
             <div className="rounded-lg border border-border/60 dark:border-border/40 bg-card p-4 sm:p-5 md:p-6 transition-all duration-300 hover:border-border hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-3 mb-3">
                 <h3 className="text-base sm:text-lg font-semibold leading-tight">

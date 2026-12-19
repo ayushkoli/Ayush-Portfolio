@@ -151,6 +151,7 @@
   }
   html {
     scroll-padding-top: 80px;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
@@ -193,6 +194,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-orbit {
     animation: none;
   }

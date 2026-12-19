@@ -5,6 +5,7 @@ import { SiJavascript, SiExpress, SiMongodb, SiReact } from "react-icons/si"
 import { PythonIcon } from "@/components/tech-icons"
 import { getTechColor } from "@/lib/tech-colors"
 import { HeroTechOrbit } from "@/components/hero-tech-orbit"
+import { HeroNameOrbit } from "@/components/hero-name-orbit"
 
 
 export default function Hero() {
@@ -14,18 +15,20 @@ export default function Hero() {
       id="hero"
       className="min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-64px)] flex items-center justify-center pt-4 pb-16 md:py-0 md:pb-16 md:-mt-4"
     >
-      <div className="grid md:grid-cols-2 items-center gap-10 w-full">
+      <div className="grid w-full translate-y-2 items-center gap-10 md:grid-cols-2 md:translate-y-0">
         <div className="order-2 -translate-y-4 flex flex-col items-center gap-5 text-center transition-transform md:order-1 md:translate-y-0 md:items-start md:text-left motion-reduce:transform-none sm:gap-6">
 
           {/* Title block */}
-          <div className="flex flex-col items-center gap-3 md:items-start">
-            <h1 className="whitespace-nowrap text-[2.8rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.5rem]">
+          <div className="relative isolate flex flex-col items-center gap-3 md:items-start">
+            <HeroNameOrbit />
+
+            <h1 className="relative z-10 whitespace-nowrap text-[2.7rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.5rem]">
               Ayush Koli<span className="text-primary">.</span>
             </h1>
 
             {/* Status badge, right under the name */}
             <ShimmerButton
-              className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono px-3 py-1.5 rounded-full
+              className="relative z-10 inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono px-3 py-1.5 rounded-full
                 bg-white text-black border border-gray-200 shadow-sm
                 dark:bg-secondary dark:text-secondary-foreground dark:border-border/60"
             >

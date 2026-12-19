@@ -43,10 +43,10 @@ export function HeroTechOrbit() {
       </OrbitingCircles>
 
       <OrbitingCircles iconSize={36} radius={96} reverse speed={2}>
-        <SiJavascript className="size-full" style={{ color: getTechColor("javascript") }} />
+        <SiJavascript className="size-7" style={{ color: getTechColor("javascript") }} />
         <PythonIcon aria-label="Python" className="size-full" />
-        <SiGithub className="size-full text-foreground" />
-        <SiClaude className="size-full" style={{ color: "#D97757" }} />
+        <SiGithub className="size-7 text-foreground" />
+        <SiClaude className="size-7" style={{ color: "#D97757" }} />
       </OrbitingCircles>
     </div>
   )
