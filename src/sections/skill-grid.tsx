@@ -103,15 +103,18 @@ export default function SkillsGrid() {
         {skillCategories.map((category) => (
           <Card
             key={category.title}
-            className="border border-border/60 bg-card hover:shadow-lg transition-shadow duration-300"
+            className="gap-0 overflow-hidden rounded-2xl border-border/60 bg-card/80 py-0 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lg hover:shadow-primary/5"
           >
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">{category.title}</CardTitle>
+            <CardHeader className="px-4 pb-3 pt-4 sm:px-5 sm:pt-5">
+              <CardTitle className="flex items-center gap-2.5 text-base font-semibold tracking-tight sm:text-lg">
+                <span aria-hidden="true" className="h-4 w-1 rounded-full bg-primary/70" />
+                {category.title}
+              </CardTitle>
             </CardHeader>
 
-            <CardContent>
+            <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
               {/* Responsive grid for better layout */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
                 {category.items.map((skill) => (
                   <IconBadge key={skill.name} icon={skill.icon} label={skill.name} />
                 ))}

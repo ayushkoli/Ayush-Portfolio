@@ -16,19 +16,19 @@ export default function Hero() {
       className="min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-64px)] flex items-center justify-center pt-4 pb-16 md:py-0 md:pb-16 md:-mt-4"
     >
       <div className="grid w-full translate-y-2 items-center gap-10 md:grid-cols-2 md:translate-y-0">
-        <div className="order-2 -translate-y-4 flex flex-col items-center gap-5 text-center transition-transform md:order-1 md:translate-y-0 md:items-start md:text-left motion-reduce:transform-none sm:gap-6">
+        <div className="order-2 -translate-y-1 flex flex-col items-center gap-5 text-center transition-transform md:order-1 md:translate-y-0 md:items-start md:text-left motion-reduce:transform-none sm:gap-6">
 
           {/* Title block */}
-          <div className="relative isolate flex flex-col items-center gap-3 md:items-start">
+          <div className="relative isolate flex flex-col items-center gap-3 md:items-start md:gap-4">
             <HeroNameOrbit />
 
-            <h1 className="relative z-10 whitespace-nowrap text-[2.7rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="relative z-10 whitespace-nowrap text-[2.65rem] font-semibold leading-[1.05] tracking-tight sm:text-[3.6rem] lg:text-[4.35rem]">
               Ayush Koli<span className="text-primary">.</span>
             </h1>
 
             {/* Status badge, right under the name */}
             <ShimmerButton
-              className="relative z-10 inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono px-3 py-1.5 rounded-full
+              className="relative z-10 inline-flex items-center gap-1 whitespace-nowrap text-[11px] tracking-tight sm:gap-2 sm:text-xs sm:tracking-normal font-mono px-2 py-1.5 sm:px-3 rounded-full
                 bg-white text-black border border-gray-200 shadow-sm
                 dark:bg-secondary dark:text-secondary-foreground dark:border-border/60"
             >
@@ -46,11 +46,11 @@ export default function Hero() {
           </p>
 
           {/* Buttons: 2+1 on mobile, inline on tablet, equal 3-col row on PC */}
-          <div className="grid w-full max-w-xs grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center md:grid md:w-full md:max-w-lg md:grid-cols-[1fr_0.85fr_1.15fr] md:justify-start md:gap-3">
+          <div className="grid w-full max-w-[292px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center md:grid md:w-full md:max-w-lg md:grid-cols-[1fr_0.85fr_1.15fr] md:justify-start md:gap-3">
             <Button
               asChild
               size="sm"
-              className="group h-10 w-full rounded-full px-3 text-sm font-medium shadow-sm transition-all hover:shadow-md sm:h-9 sm:w-auto sm:px-5 md:h-10 md:w-full md:px-4"
+              className="group h-9 w-full rounded-full px-2.5 text-[13px] font-medium shadow-sm transition-all hover:shadow-md sm:h-9 sm:w-auto sm:px-5 sm:text-sm md:h-10 md:w-full md:px-4"
             >
               <a href="#projects" aria-label="View projects" className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                 See my work
@@ -74,7 +74,7 @@ export default function Hero() {
               asChild
               variant="outline"
               size="sm"
-              className="h-10 w-full rounded-full border-border/60 bg-transparent px-3 text-sm font-medium hover:bg-muted/60 sm:h-9 sm:w-auto sm:px-5 md:h-10 md:w-full md:px-4"
+              className="h-9 w-full rounded-full border-border/60 bg-background px-2.5 text-[13px] font-medium hover:bg-muted sm:h-9 sm:w-auto sm:px-5 sm:text-sm md:h-10 md:w-full md:px-4"
             >
               <a href="#contact" aria-label="Contact me" className="whitespace-nowrap">
                 Contact me
@@ -84,13 +84,13 @@ export default function Hero() {
               asChild
               variant="ghost"
               size="sm"
-              className="col-span-2 h-10 w-full rounded-full border border-border/50 bg-muted/30 px-4 text-sm font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground sm:col-span-1 sm:h-9 sm:w-auto md:h-10 md:w-full md:px-4"
+              className="col-span-2 h-9 w-[78%] justify-self-center rounded-full border border-border bg-muted px-4 text-[13px] font-medium text-foreground hover:bg-muted/80 sm:col-span-1 sm:h-9 sm:w-auto sm:text-sm md:h-10 md:w-full md:px-4"
             >
               <a
                 href="/ayushkoliresume.pdf"
                 download
                 aria-label="Download resume"
-                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <svg
                   width="14"
@@ -101,6 +101,7 @@ export default function Hero() {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-y-0.5 motion-safe:group-hover:scale-110"
                 >
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>

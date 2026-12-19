@@ -20,7 +20,6 @@ const items = [
       "Completed an in-office, stipend-based internship at a product-based company",
       "Contributed to building and maintaining company products",
       "Collaborated with teams and attended client meetings",
-      "Optimized development workflows reducing dev time and improving product delivery",
     ],
   },
   {
@@ -43,24 +42,29 @@ function TimelineDot({
   timelineRef: React.RefObject<HTMLOListElement | null>
 }) {
   const dotRef = React.useRef<HTMLSpanElement>(null)
-  const fillColor = useTransform(progress, (value) => {
+  const fillOpacity = useTransform(progress, (value) => {
     const timeline = timelineRef.current
     const dot = dotRef.current
-    if (!timeline || !dot) return "var(--background)"
+    if (!timeline || !dot) return 0
 
     const lineBottom = timeline.getBoundingClientRect().top + timeline.clientHeight * value
     const dotRect = dot.getBoundingClientRect()
     const dotCenter = dotRect.top + dotRect.height / 2
-    return lineBottom >= dotCenter ? "var(--primary)" : "var(--background)"
+    const fadeDistance = 18
+    return Math.min(1, Math.max(0, (lineBottom - dotCenter + fadeDistance / 2) / fadeDistance))
   })
 
   return (
     <motion.span
       ref={dotRef}
       aria-hidden="true"
-      className="absolute -left-7 top-5 size-3.5 rounded-full border-2 ring-2 ring-background transition-colors duration-300 ease-out"
-      style={{ backgroundColor: fillColor, borderColor: fillColor }}
-    />
+      className="absolute -left-7 top-5 size-3.5 rounded-full border-2 border-border bg-background ring-2 ring-background"
+    >
+      <motion.span
+        className="absolute inset-0 rounded-full bg-primary"
+        style={{ opacity: fillOpacity }}
+      />
+    </motion.span>
   )
 }
 
@@ -77,8 +81,8 @@ export default function Experience() {
     if (!timelineInView) return
 
     const controls = animate(fillProgress, 1, {
-      duration: 1.5,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 2.6,
+      ease: [0.25, 0.1, 0.25, 1],
     })
 
     return () => controls.stop()
@@ -101,12 +105,13 @@ export default function Experience() {
         {items.map((item, idx) => (
           <li key={idx} className="group relative">
             <TimelineDot progress={fillProgress} timelineRef={timelineRef} />
-            <div className="rounded-lg border border-border/60 dark:border-border/40 bg-card p-4 sm:p-5 md:p-6 transition-all duration-300 hover:border-border hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-3 mb-3">
-                <h3 className="text-base sm:text-lg font-semibold leading-tight">
-                  {item.role} · <span className="text-muted-foreground font-medium">{item.org}</span>
-                </h3>
-                <span className="text-xs sm:text-sm text-muted-foreground font-medium px-2 py-1 rounded-md bg-muted/50 border border-border/40">
+            <div className="rounded-lg border border-border/60 dark:border-border/40 bg-card p-4 sm:p-5 md:p-6 transition-all duration-300 hover:border-primary/25 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-0.5">
+              <div className="relative mb-3 flex items-start justify-between gap-3">
+                <div className="min-w-0 pr-14 sm:pr-0">
+                  <h3 className="text-base font-semibold leading-tight sm:text-lg">{item.role}</h3>
+                  <p className="mt-1 text-sm font-medium leading-snug text-muted-foreground sm:text-base">{item.org}</p>
+                </div>
+                <span className="absolute right-0 top-0 rounded-md border border-border/40 bg-muted/50 px-2 py-1 text-xs font-medium text-muted-foreground sm:static sm:shrink-0 sm:text-sm">
                   {item.period}
                 </span>
               </div>

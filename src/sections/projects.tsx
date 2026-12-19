@@ -66,16 +66,16 @@ export default function Projects() {
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5 md:gap-3">
         {projects.map((p) => (
-          <TiltCard key={p.title} className="group">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg mb-3 sm:mb-4">
+          <TiltCard key={p.title} className="group rounded-2xl p-3 sm:rounded-xl sm:p-4">
+            <div className="relative mb-3 aspect-[16/10] overflow-hidden rounded-xl sm:mb-4 sm:aspect-[4/3]">
               <img
                 src={p.img || "/placeholder.svg"}
                 alt={`${p.title} preview`}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <h3 className="text-base sm:text-lg font-semibold">{p.title}</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-3">{p.desc}</p>
+            <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug sm:text-lg">{p.title}</h3>
+            <p className="mt-1 line-clamp-3 text-[13px] leading-relaxed text-muted-foreground sm:text-sm">{p.desc}</p>
             <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
               {p.skills.map((s) => (
                 <span
@@ -86,14 +86,14 @@ export default function Projects() {
                 </span>
               ))}
             </div>
-            <div className="mt-4 flex flex-col sm:flex-row gap-2">
-              <Button asChild size="sm" variant="secondary" className="text-xs sm:text-sm w-full sm:w-auto">
+            <div className="mt-4 flex gap-2">
+              <Button asChild size="sm" variant="secondary" className="min-w-0 flex-1 text-xs sm:flex-none sm:text-sm">
                 <a href={p.githubLink} aria-label={`Open ${p.title}`} target="_blank" rel="noopener noreferrer">
                   Open <FaGithub className="ml-2 h-3 w-3 sm:h-4 sm:w-4" />
                 </a>
               </Button>
               {p.showArrow && (
-                <Button asChild size="sm" className="text-xs sm:text-sm w-full sm:w-auto">
+                <Button asChild size="sm" className="min-w-0 flex-1 text-xs sm:flex-none sm:text-sm">
                   <a href={p.link} aria-label={`View ${p.title}`} target="_blank" rel="noopener noreferrer">
                     View Project <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4" />
                   </a>
