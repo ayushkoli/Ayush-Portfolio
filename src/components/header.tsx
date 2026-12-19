@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import SocialLinks from "./social-links"
 import * as React from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useScroll } from "motion/react"
 
 const menuVariants = {
   open: {
@@ -10,26 +10,22 @@ const menuVariants = {
     height: "auto",
     transition: {
       height: { type: "tween", ease: "easeOut", duration: 0.3 },
-      opacity: { duration: 0.25 },
-      staggerChildren: 0.05,
-      delayChildren: 0.05
+      opacity: { duration: 0.28, ease: "easeOut" },
     }
   },
   closed: {
     opacity: 0,
     height: 0,
     transition: {
-      height: { type: "tween", ease: "easeInOut", duration: 0.25 },
-      opacity: { duration: 0.2 },
-      staggerChildren: 0.03,
-      staggerDirection: -1
+      height: { type: "tween", ease: "easeInOut", duration: 0.26 },
+      opacity: { duration: 0.2, ease: "easeIn" },
     }
   }
 } as const
 
 const itemVariants = {
-  open: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
-  closed: { opacity: 0, x: -10, transition: { duration: 0.15 } }
+  open: { opacity: 1, y: 0, transition: { duration: 0.24, ease: "easeOut" } },
+  closed: { opacity: 0, y: -5, transition: { duration: 0.16, ease: "easeIn" } }
 } as const
 
 const mobileLinks = [
@@ -43,41 +39,8 @@ const mobileLinks = [
 export default function Header() {
   const location = useLocation()
   const isHome = location.pathname === "/"
-  const [scrollProgress, setScrollProgress] = React.useState(0)
   const [linksOpen, setLinksOpen] = React.useState(false)
-
-  React.useEffect(() => {
-    let rafId: number | null = null
-    let isUpdating = false
-
-    const updateProgress = () => {
-      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
-      const scrolled = windowHeight > 0 ? (window.scrollY / windowHeight) * 100 : 0
-      const newProgress = Math.min(100, Math.max(0, scrolled))
-      setScrollProgress(newProgress)
-      isUpdating = false
-      rafId = null
-    }
-
-    const handleScroll = () => {
-      if (!isUpdating) {
-        isUpdating = true
-        rafId = requestAnimationFrame(updateProgress)
-      }
-    }
-
-    // Use passive listener for maximum performance
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    // Initial update
-    updateProgress()
-    
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId)
-      }
-    }
-  }, [])
+  const { scrollYProgress } = useScroll()
 
   // Handle smooth scrolling for anchor links with custom easing
   React.useEffect(() => {
@@ -157,15 +120,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border/60">
       {/* Scroll Progress Bar */}
-      <div
-        className="absolute bottom-0 left-0 h-0.5 bg-primary"
-        style={{ 
-          width: `${scrollProgress}%`,
-          willChange: "width",
-          transform: "translateZ(0)",
-          backfaceVisibility: "hidden",
-          WebkitBackfaceVisibility: "hidden"
-        }}
+      <motion.div
+        aria-hidden="true"
+        className="header-scroll-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-primary"
+        style={{ scaleX: scrollYProgress }}
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link
@@ -205,49 +163,14 @@ export default function Header() {
             onClick={() => setLinksOpen(!linksOpen)}
             className="md:hidden p-2 rounded-md border border-border/60 bg-card/50 hover:bg-card transition-colors text-muted-foreground hover:text-foreground relative flex items-center justify-center focus:outline-none w-9 h-9 overflow-hidden"
             aria-label="Toggle navigation menu"
+            aria-expanded={linksOpen}
+            aria-controls="mobile-navigation"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {linksOpen ? (
-                <motion.svg
-                  key="close"
-                  initial={{ rotate: -45, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 45, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </motion.svg>
-              ) : (
-                <motion.svg
-                  key="hamburger"
-                  initial={{ rotate: 45, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -45, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="4" y1="12" x2="20" y2="12"></line>
-                  <line x1="4" y1="6" x2="20" y2="6"></line>
-                  <line x1="4" y1="18" x2="20" y2="18"></line>
-                </motion.svg>
-              )}
-            </AnimatePresence>
+            <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
+              <span className={`absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-300 ease-out ${linksOpen ? "rotate-45" : "-translate-y-1.5"}`} />
+              <span className={`absolute h-0.5 w-4 rounded-full bg-current transition-opacity duration-200 ease-out ${linksOpen ? "opacity-0" : "opacity-100"}`} />
+              <span className={`absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-300 ease-out ${linksOpen ? "-rotate-45" : "translate-y-1.5"}`} />
+            </span>
           </button>
 
           {/* <ThemeToggle /> */}
@@ -273,12 +196,7 @@ export default function Header() {
             animate="open"
             exit="closed"
             className="md:hidden border-t border-border/60 bg-card/95 backdrop-blur-md overflow-hidden"
-            style={{ 
-              willChange: "height, opacity",
-              transform: "translateZ(0)",
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden"
-            }}
+            id="mobile-navigation"
           >
             <div className="mx-auto max-w-6xl px-5 py-6 flex flex-col gap-6">
               {/* Navigation Links */}

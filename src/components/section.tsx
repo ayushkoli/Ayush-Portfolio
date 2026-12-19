@@ -35,7 +35,7 @@ export default function Section({
       className={[
         "mx-auto max-w-6xl px-4 sm:px-6",
         id === "hero" ? "py-0" : "py-12 sm:py-16 md:py-24",
-        "transition-all duration-700",
+        "transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none",
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
         className || "",
       ].join(" ")}

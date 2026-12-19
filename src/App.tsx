@@ -7,6 +7,7 @@ import Footer from "@/components/footer"
 import SkillsGrid from "@/sections/skill-grid"
 import Experience from "@/sections/experience"
 import { Particles } from "@/components/ui/particles"
+import { MotionConfig } from "motion/react"
 
 
 function HomePage() {
@@ -31,11 +32,13 @@ function HomePage() {
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-      </Routes>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+        </Routes>
+      </Router>
+    </MotionConfig>
   )
 }
 

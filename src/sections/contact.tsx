@@ -1,7 +1,7 @@
 import Section from "@/components/section"
 import { Button } from "@/components/ui/button"
 import { MdOutlineMail } from "react-icons/md";
-import { FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaSquareXTwitter } from "react-icons/fa6";
 
 export default function Contact() {
@@ -17,6 +17,12 @@ export default function Contact() {
             <a href="mailto:ayushkoli0709@gmail.com" aria-label="Email me">
               Email me
               <MdOutlineMail className="ml-2" />
+            </a>
+          </Button>
+          <Button asChild variant="secondary" size="sm" className="text-sm w-full sm:w-auto">
+            <a href="https://github.com/ayushkoli" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">
+              GitHub
+              <FaGithub className="ml-2" />
             </a>
           </Button>
           <Button asChild variant="secondary" size="sm" className="text-sm w-full sm:w-auto">

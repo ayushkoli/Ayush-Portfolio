@@ -13,6 +13,7 @@ type SocialLinksProps = {
   xaccount?: string
   leetcode?: string
   tooltipPosition?: "top" | "bottom"
+  exclude?: string[]
 }
 
 type SocialLink = {
@@ -32,7 +33,8 @@ export default function SocialLinks({
   linkedin = "https://www.linkedin.com/in/ayush-koli-445160299",
   xaccount = "https://x.com/Ayush_1874",
   leetcode = "https://leetcode.com/u/ayushkoli/",
-  tooltipPosition = "bottom"
+  tooltipPosition = "bottom",
+  exclude = [],
 }: SocialLinksProps): React.JSX.Element {
 
   const links: SocialLink[] = [
@@ -97,7 +99,7 @@ export default function SocialLinks({
 
   return (
     <div className={["flex items-center gap-2", className].filter(Boolean).join(" ")}>
-      {links.map(({ href, label, icon, color, external, download }) => {
+      {links.filter(({ label }) => !exclude.includes(label)).map(({ href, label, icon, color, external, download }) => {
         const isExternal = external === true
         const isDownload = download === true
 

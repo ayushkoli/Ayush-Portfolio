@@ -1,4 +1,7 @@
 import Section from "@/components/section"
+import * as React from "react"
+import { motion, useScroll, useSpring, useTransform } from "motion/react"
+import type { MotionValue } from "motion/react"
 
 const items = [
   {
@@ -32,17 +35,65 @@ const items = [
   },
 ]
 
+function TimelineDot({
+  progress,
+  timelineRef,
+}: {
+  progress: MotionValue<number>
+  timelineRef: React.RefObject<HTMLOListElement | null>
+}) {
+  const dotRef = React.useRef<HTMLSpanElement>(null)
+  const fillColor = useTransform(progress, (value) => {
+    const timeline = timelineRef.current
+    const dot = dotRef.current
+    if (!timeline || !dot) return "var(--background)"
+
+    const lineBottom = timeline.getBoundingClientRect().top + timeline.clientHeight * value
+    const dotRect = dot.getBoundingClientRect()
+    const dotCenter = dotRect.top + dotRect.height / 2
+    return lineBottom >= dotCenter ? "var(--primary)" : "var(--background)"
+  })
+
+  return (
+    <motion.span
+      ref={dotRef}
+      aria-hidden="true"
+      className="absolute -left-7 top-5 size-3.5 rounded-full border-2 ring-2 ring-background"
+      style={{ backgroundColor: fillColor, borderColor: fillColor }}
+    />
+  )
+}
+
 export default function Experience() {
+  const timelineRef = React.useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 92%", "end 24%"],
+  })
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 15,
+    mass: 0.45,
+    restDelta: 0.001,
+  })
+
   return (
     <Section id="experience">
       <h2 className="text-2xl md:text-3xl font-semibold mb-8 md:mb-10">Experience</h2>
-      <ol className="relative border-s border-border/60 dark:border-border/40">
+      <ol ref={timelineRef} className="relative space-y-8 ps-7 sm:space-y-10">
+        <li
+          aria-hidden="true"
+          role="presentation"
+          className="pointer-events-none absolute inset-y-0 left-[6px] z-0 m-0 w-px list-none bg-border/70 p-0"
+        >
+          <motion.div
+            className="absolute inset-x-0 top-0 h-full origin-top bg-primary"
+            style={{ scaleY: smoothProgress }}
+          />
+        </li>
         {items.map((item, idx) => (
-          <li key={idx} className="ms-4 sm:ms-6 pb-8 sm:pb-10 last:pb-0 group">
-            <span 
-              className="absolute -start-2.5 sm:-start-2 mt-1.5 size-3.5 sm:size-4 rounded-full bg-primary ring-2 ring-background transition-all duration-300 group-hover:scale-125 group-hover:ring-primary/30" 
-              aria-hidden="true" 
-            />
+          <li key={idx} className="group relative">
+            <TimelineDot progress={smoothProgress} timelineRef={timelineRef} />
             <div className="rounded-lg border border-border/60 dark:border-border/40 bg-card p-4 sm:p-5 md:p-6 transition-all duration-300 hover:border-border hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-3 mb-3">
                 <h3 className="text-base sm:text-lg font-semibold leading-tight">
